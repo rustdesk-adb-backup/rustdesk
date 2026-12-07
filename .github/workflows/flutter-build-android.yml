@@ -40,6 +40,16 @@ env:
   # (https://github.com/rustdesk/rustdesk/issues/16817, https://github.com/flutter/flutter/issues/153157).
   # x86_64 stays on FLUTTER_VERSION: 3.44's FlutterMacOS needs macOS 10.15 there, and it targets 10.14.
   FLUTTER_MACOS_ARM_VERSION: "3.44.9"
+  # linux riscv64: the same 3.44 release as the arm64 builds and the 3.44 bridge. Flutter publishes
+  # no riscv64 engine; rustdesk-org/flutter-engine builds one per engine version (meta-flutter's
+  # riscv64 build, on a GitHub-hosted runner, with provenance attestation). A new
+  # FLUTTER_RISCV64_VERSION needs a run of its rustdesk-engine-riscv64 workflow first.
+  FLUTTER_RISCV64_VERSION: "3.44.9"
+  # From flutter_infra_release/releases/releases_linux.json; a new FLUTTER_RISCV64_VERSION needs it.
+  FLUTTER_RISCV64_SHA256: "a9120fa4a01048bdef438ddc3a2d4b7389662ea98a95db86eeaf10382bc4efcb"
+  # bin/internal/engine.version of FLUTTER_RISCV64_VERSION.
+  FLUTTER_RISCV64_ENGINE: "5a2a6a42cce67f965cf540fcecf616faca624aa1"
+  FLUTTER_RISCV64_ENGINE_SHA256: "a305a700a3edc91511beae6d8e7f48b7bde43ae36dcfc43aadf302ea8b1b7b18"
   # for arm64 linux because official Dart SDK does not work
   FLUTTER_ELINUX_VERSION: "3.16.9"
   TAG_NAME: "${{ inputs.upload-tag }}"
@@ -169,6 +179,7 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
+          persist-credentials: false
           submodules: recursive
       - name: Check JNI natives are in ffi.FFI
         # Custom clients rename com.carriez.flutter_hbb; only ffi.FFI keeps its name.
@@ -449,6 +460,7 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
+          persist-credentials: false
           submodules: recursive
       - name: Install flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
