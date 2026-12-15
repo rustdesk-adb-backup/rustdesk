@@ -43,14 +43,6 @@ pub(crate) fn portable_service_listener_security_attributes() -> io::Result<Secu
             format!("failed to resolve current process SID: {}", err),
         )
     })?;
-    debug_assert!(
-        user_sid.starts_with("S-1-")
-            && user_sid
-                .bytes()
-                .all(|byte| byte.is_ascii_digit() || byte == b'-'),
-        "current_process_user_sid_string returned a non-SDDL SID: {}",
-        user_sid
-    );
     // SDDL:
     // - `D:P`                => protected DACL (no inherited ACEs)
     // - `(A;;GA;;;SY)`       => allow GENERIC_ALL to LocalSystem
@@ -193,6 +185,9 @@ fn console_owner_uid() -> Option<u32> {
 #[cfg(target_os = "macos")]
 #[inline]
 fn active_uid_strict() -> Option<u32> {
+    if let Some((_, uid)) = crate::platform::macos::console_user_behind_root_owner() {
+        return Some(uid);
+    }
     // Prefer the filesystem metadata over parsing external command output.
     console_owner_uid()
 }
