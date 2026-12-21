@@ -292,7 +292,7 @@ checksum = "e16d2d3311acee920a9eb8d33b8cbc1787ce4a264e85f964c2404b969bdcd487"
 [[package]]
 name = "arboard"
 version = "3.4.0"
-source = "git+https://github.com/rustdesk-org/arboard#417cc6cdc3f559e7fdbe342c474bde61ec53ec2b"
+source = "git+https://github.com/rustdesk-org/arboard#08845a50fe0cc0495010fbbfab6573247d3a993f"
 dependencies = [
  "clipboard-win",
  "core-graphics 0.23.2",
@@ -7089,6 +7089,7 @@ dependencies = [
  "default-net",
  "dispatch",
  "docopt",
+ "drm",
  "enigo",
  "errno",
  "evdev",
@@ -7161,6 +7162,8 @@ dependencies = [
  "virtual_display",
  "wallpaper",
  "wayland-client",
+ "wayland-protocols",
+ "wayland-protocols-wlr",
  "winapi 0.3.9",
  "windows 0.61.1",
  "windows-service",
@@ -7170,6 +7173,7 @@ dependencies = [
  "wol-rs",
  "x11-clipboard 0.8.1",
  "x11rb 0.12.0",
+ "x11rb 0.13.1",
  "xkbcommon-dl",
  "xxhash-rust",
  "zstd",
