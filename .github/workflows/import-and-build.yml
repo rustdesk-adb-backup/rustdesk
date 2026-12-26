@@ -53,8 +53,7 @@ jobs:
             -b "${RD_BRANCH}" \
             "${GITHUB_WORKSPACE}"
           #
-          UPSTREAM_REPO="$(curl -s "https://api.github.com/repos/${GITHUB_REPOSITORY}" | jq -r '.parent.full_name')"
-          git remote add upstream "https://github.com/${UPSTREAM_REPO}"
+          git remote add upstream 'https://github.com/rustdesk/rustdesk'
           git remote -vv
 
       - name: Import upstream changes
